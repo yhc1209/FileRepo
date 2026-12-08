@@ -3,6 +3,7 @@ name: CI and Docker Build
 on:
   push:
     branches: [ "main" ]
+    tags: [ "v*.*.*", "v*" ]
   pull_request:
     branches: [ "main" ]
 
@@ -41,7 +42,12 @@ jobs:
         with:
           images: ghcr.io/${{ github.repository_owner }}/filerepo-backend
           tags: |
-            type=raw,value=latest
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+            type=ref,event=tag
+            type=sha,prefix=sha-,format=short
+            type=raw,value=latest,enable={{is_default_branch}}
 
       # 自動構建並推送後端 Docker Image
       - name: Build and Push Backend Image
@@ -60,7 +66,12 @@ jobs:
         with:
           images: ghcr.io/${{ github.repository_owner }}/filerepo-frontend
           tags: |
-            type=raw,value=latest
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+            type=ref,event=tag
+            type=sha,prefix=sha-,format=short
+            type=raw,value=latest,enable={{is_default_branch}}
 
       # 自動構建並推送前端 Docker Image
       - name: Build and Push Frontend Image

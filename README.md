@@ -72,3 +72,14 @@ docker-compose up --build -d
 ```bash
 docker-compose down
 ```
+
+---
+
+## 📚 開發者指引 (Developer Guide)
+
+若您是專案開發者或新加入的團隊成員，請參閱 [開發者指南 (docs/DEVELOPMENT.md)](docs/DEVELOPMENT.md) 了解完整工作流程：
+- **本地開發環境**：.NET 9 後端與 Angular 19 前端獨立偵錯與測試方式
+- **分支與版控規範**：GitHub Flow 分支策略、Commit 命名規範與 PR 流程
+- **版本號發布流程**：Git Tag (SemVer) 建立與版本標籤規範
+- **CI/CD 自動化與 Docker 映像檔**：GitHub Actions 自動建置與 GHCR 映像檔版本標籤機制
+
